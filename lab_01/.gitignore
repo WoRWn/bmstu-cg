@@ -1,8 +1,0 @@
-*.exe
-*.o
-out
-build
-.vscode
-*.pro*
-release
-.pytest_cache
