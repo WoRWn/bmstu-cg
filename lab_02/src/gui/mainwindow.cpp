@@ -95,7 +95,7 @@ void MainWindow::on_ScalingButton_clicked()
 
         DrawFreddy(scene, coord_system);
 
-        ui->LogField->append(QString("Маштабирование относительно точки (%1, %2) в %3 раз").arg(point.x()).arg(point.y()).arg(scaling_coeff));
+        ui->LogField->append(QString("Маcштабирование относительно точки (%1, %2) в %3 раз").arg(point.x()).arg(point.y()).arg(scaling_coeff));
     }
 }
 
