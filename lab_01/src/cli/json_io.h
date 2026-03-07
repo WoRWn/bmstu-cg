@@ -1,12 +1,12 @@
 #ifndef JSON_IO_H
 #define JSON_IO_H
 
-#include "nlohmann/json.hpp"
-#include <vector>
-#include <map>
 #include "errors.h"
-#include <iostream>
+#include "nlohmann/json.hpp"
 #include <QPointF>
+#include <iostream>
+#include <map>
+#include <vector>
 
 using json = nlohmann::json;
 

@@ -1,9 +1,9 @@
 
-#include <fstream>
-#include "geometry.h"
-#include <chrono>
-#include "json_io.h"
 #include "errors.h"
+#include "geometry.h"
+#include "json_io.h"
+#include <chrono>
+#include <fstream>
 
 static exit_t parse_args(std::string &filename, int argc, char *argv[]);
 static duration_time_t measure_calc_max_area(points_vect_t &res_points, const points_vect_t &points);
@@ -13,7 +13,7 @@ int main(int argc, char *argv[])
     exit_t exit_code = OK;
     std::string filename;
     std::ifstream file;
-        json points_json;
+    json points_json;
     if (parse_args(filename, argc, argv) == OK)
     {
         file.open(filename);
@@ -44,8 +44,6 @@ int main(int argc, char *argv[])
         file.close();
     return exit_code;
 }
-
-
 
 static exit_t parse_args(std::string &filename, int argc, char *argv[])
 {
