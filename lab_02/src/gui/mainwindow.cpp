@@ -95,7 +95,7 @@ void MainWindow::on_ScalingButton_clicked()
 
         DrawFreddy(scene, coord_system);
 
-        ui->LogField->append(QString("Мастабирование относительно точки (%1, %2) в %3 раз").arg(point.x()).arg(point.y()).arg(scaling_coeff));
+        ui->LogField->append(QString("Маштабирование относительно точки (%1, %2) в %3 раз").arg(point.x()).arg(point.y()).arg(scaling_coeff));
     }
 }
 
@@ -130,7 +130,7 @@ ExitCode MainWindow::ParsePointReflectionEntry(QPointF &point)
     {
         double x_val, y_val;
         if (ReadDouble(x_val, x) && ReadDouble(y_val, y))
-            point = { x_val, y_val };
+            point = { x_val, -y_val };
         else
             exit_code = INVALID_INPUT;
     }
@@ -152,7 +152,7 @@ ExitCode MainWindow::ParseLineReflectionEntry(QLineF &line)
         double x1_val, y1_val, x2_val, y2_val;
         QPointF p1;
         if (ReadDouble(x1_val, x1) && ReadDouble(y1_val, y1) && ReadDouble(x2_val, x2) && ReadDouble(y2_val, y2))
-            line.setLine(x1_val, y1_val, x2_val, y2_val);
+            line.setLine(x1_val, -y1_val, x2_val, -y2_val);
         else
             exit_code = INVALID_INPUT;
     }
@@ -173,7 +173,7 @@ ExitCode MainWindow::ParseRotationEntry(QPointF &point, double &rotating_angle)
         double x_val, y_val, angle_val;
         if (ReadDouble(x_val, x) && ReadDouble(y_val, y) && ReadDouble(angle_val, angle))
         {
-            point = { x_val, y_val };
+            point = { x_val, -y_val };
             rotating_angle = angle_val;
         }
         else
@@ -196,7 +196,7 @@ ExitCode MainWindow::ParseScalingEntry(QPointF &point, double &scaling_coeff)
         double x_val, y_val, coeff_val;
         if (ReadDouble(x_val, x) && ReadDouble(y_val, y) && ReadDouble(coeff_val, coeff))
         {
-            point = { x_val, y_val };
+            point = { x_val, -y_val };
             scaling_coeff = coeff_val;
         }
         else
@@ -217,7 +217,7 @@ ExitCode MainWindow::ParseShiftingEntry(QPointF &shift)
     {
         double dx_val, dy_val;
         if (ReadDouble(dx_val, dx) && ReadDouble(dy_val, dy))
-            shift = { dx_val, dy_val };
+            shift = { dx_val, -dy_val };
         else
             exit_code = INVALID_INPUT;
     }

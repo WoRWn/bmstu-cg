@@ -11,8 +11,7 @@
 #define BORDER_WIDTH 6
 
 static QPointF LocalToWorld(const double u, const double v, const CoordSystem &coord_system);
-static void DrawEllipse(QGraphicsScene *scene, const QPointF &center, const QPointF &point_a, const QPointF &point_b, const QPen &pen, const QBrush &brush);
-static void DrawCircle(QGraphicsScene *scene, const QPointF &center, double r, const QPen &pen, const QBrush &brush);
+static void DrawCircle(QGraphicsScene *scene, const QPointF &center, const QPointF &point, const QPen &pen, const QBrush &brush);
 static void DrawFreddysHead(QGraphicsScene *scene, const CoordSystem &coord_system);
 static void DrawFreddysHatBottom(QGraphicsScene *scene, const CoordSystem &coord_system);
 static void DrawFreddysHatTop(QGraphicsScene *scene, const CoordSystem &coord_system);
@@ -51,27 +50,14 @@ static QPointF LocalToWorld(const double u, const double v, const CoordSystem &c
     return QPointF(world_point.x(), world_point.y());
 }
 
-static void DrawEllipse(QGraphicsScene *scene, const QPointF &center, const QPointF &point_a, const QPointF &point_b, const QPen &pen, const QBrush &brush)
+static void DrawCircle(QGraphicsScene *scene, const QPointF &center, const QPointF &point, const QPen &pen, const QBrush &brush)
 {
     if (!scene)
         return;
 
-    size_t points_cnt = 100;
-    QPolygonF ellipse_points;
-    for (size_t t = 0; t < points_cnt; t++)
-    {
-        double angle = 2 * M_PI * t / points_cnt;
-        double x = point_a.x() + (point_b.x() - point_a.x()) * cos(angle) + (center.x() - point_a.x()) * sin(angle);
-        double y = point_a.y() + (point_b.y() - point_a.y()) * cos(angle) + (center.y() - point_a.y()) * sin(angle);
-        ellipse_points << QPointF(x, y);
-    }
-    scene->addPolygon(ellipse_points, pen, brush);
-}
-
-static void DrawCircle(QGraphicsScene *scene, const QPointF &center, double r, const QPen &pen, const QBrush &brush)
-{
-    if (!scene)
-        return;
+    double dx = point.x() - center.x();
+    double dy = point.y() - center.y();
+    double r = sqrt(dx * dx + dy * dy);
 
     size_t points_cnt = 100;
     QPolygonF circle_points;
@@ -252,6 +238,9 @@ static void DrawFreddysHead(QGraphicsScene *scene, const CoordSystem &coord_syst
 
 static void DrawFreddysLeftEar(QGraphicsScene *scene, const CoordSystem &coord_system)
 {
+    if (!scene)
+        return;
+
     QPen pen(Qt::black);
     pen.setWidth(BORDER_WIDTH);
     pen.setJoinStyle(Qt::RoundJoin);
@@ -263,7 +252,7 @@ static void DrawFreddysLeftEar(QGraphicsScene *scene, const CoordSystem &coord_s
     double cy = 237.94806;
     double r = 83.464294;
 
-    DrawCircle(scene, LocalToWorld(cx, cy, coord_system), r, pen, brush);
+    DrawCircle(scene, LocalToWorld(cx, cy, coord_system), LocalToWorld(cx + r, cy, coord_system), pen, brush);
 
     QPen innerPen(Qt::black);
     innerPen.setWidth(BORDER_WIDTH / 2);
@@ -305,6 +294,9 @@ static void DrawFreddysLeftEar(QGraphicsScene *scene, const CoordSystem &coord_s
 
 static void DrawFreddysRightEar(QGraphicsScene *scene, const CoordSystem &coord_system)
 {
+    if (!scene)
+        return;
+
     QPen pen(Qt::black);
     pen.setWidth(BORDER_WIDTH);
     pen.setJoinStyle(Qt::RoundJoin);
@@ -316,8 +308,7 @@ static void DrawFreddysRightEar(QGraphicsScene *scene, const CoordSystem &coord_
     double cy = 237.94806;
     double r = 83.464294;
 
-    QPointF center = LocalToWorld(cx, cy, coord_system);
-    DrawCircle(scene, center, r, pen, brush);
+    DrawCircle(scene, LocalToWorld(cx, cy, coord_system), LocalToWorld(cx + r, cy, coord_system), pen, brush);
 
     QPen innerPen(Qt::black);
     innerPen.setWidth(BORDER_WIDTH / 2);
@@ -429,54 +420,35 @@ static void DrawFreddysBrows(QGraphicsScene *scene, const CoordSystem &coord_sys
 
 static void DrawFreddysEyes(QGraphicsScene *scene, const CoordSystem &coord_system)
 {
+    if (!scene)
+        return;
+
     QPen thinPen(Qt::black);
     thinPen.setWidth(BORDER_WIDTH / 2);
     thinPen.setJoinStyle(Qt::RoundJoin);
     thinPen.setCapStyle(Qt::RoundCap);
 
     QBrush whiteBrush(Qt::white);
-    DrawCircle(scene, LocalToWorld(318.13986, 370.16949, coord_system), 51.487709, thinPen, whiteBrush);
-    DrawCircle(scene, LocalToWorld(490.7099, 369.79382, coord_system), 51.487709, thinPen, whiteBrush);
+    
+    double r_white = 51.487709;
+    DrawCircle(scene, LocalToWorld(318.13986, 370.16949, coord_system), LocalToWorld(318.13986 + r_white, 370.16949, coord_system), thinPen, whiteBrush);
+    DrawCircle(scene, LocalToWorld(490.7099, 369.79382, coord_system), LocalToWorld(490.7099 + r_white, 369.79382, coord_system), thinPen, whiteBrush);
 
-    QBrush hatBrush(QColor(40, 40, 40));
+    QBrush hatBrush(QColor("#2b1d0e"));
     
     QPainterPath leftLid;
     leftLid.moveTo(LocalToWorld(368.54361, 351.62014, coord_system));
-    leftLid.cubicTo(
-        LocalToWorld(355.53618, 308.26207, coord_system),
-        LocalToWorld(318.68182, 314.76578, coord_system),
-        LocalToWorld(318.68182, 314.76578, coord_system)
-    );
-    leftLid.cubicTo(
-        LocalToWorld(268.82004, 325.60529, coord_system),
-        LocalToWorld(264.48423, 360.29175, coord_system),
-        LocalToWorld(264.48423, 360.29175, coord_system)
-    );
-    leftLid.cubicTo(
-        LocalToWorld(316.51392, 320.18553, coord_system),
-        LocalToWorld(368.54361, 351.62014, coord_system),
-        LocalToWorld(368.54361, 351.62014, coord_system)
-    );
+    leftLid.cubicTo(LocalToWorld(355.53618, 308.26207, coord_system), LocalToWorld(318.68182, 314.76578, coord_system), LocalToWorld(318.68182, 314.76578, coord_system));
+    leftLid.cubicTo(LocalToWorld(268.82004, 325.60529, coord_system), LocalToWorld(264.48423, 360.29175, coord_system), LocalToWorld(264.48423, 360.29175, coord_system));
+    leftLid.cubicTo(LocalToWorld(316.51392, 320.18553, coord_system), LocalToWorld(368.54361, 351.62014, coord_system), LocalToWorld(368.54361, 351.62014, coord_system));
     leftLid.closeSubpath();
     scene->addPath(leftLid, thinPen, hatBrush);
 
     QPainterPath rightLid;
     rightLid.moveTo(LocalToWorld(442.25233, 349.45223, coord_system));
-    rightLid.cubicTo(
-        LocalToWorld(463.93136, 290.91884, coord_system),
-        LocalToWorld(522.46476, 324.52134, coord_system),
-        LocalToWorld(522.46476, 324.52134, coord_system)
-    );
-    rightLid.cubicTo(
-        LocalToWorld(544.14380, 341.86458, coord_system),
-        LocalToWorld(545.22775, 360.29175, coord_system),
-        LocalToWorld(545.22775, 360.29175, coord_system)
-    );
-    rightLid.cubicTo(
-        LocalToWorld(506.68953, 335.8706, coord_system),
-        LocalToWorld(481.0252, 334.11181, coord_system),
-        LocalToWorld(442.25233, 349.45223, coord_system)
-    );
+    rightLid.cubicTo(LocalToWorld(463.93136, 290.91884, coord_system), LocalToWorld(522.46476, 324.52134, coord_system), LocalToWorld(522.46476, 324.52134, coord_system));
+    rightLid.cubicTo(LocalToWorld(544.14380, 341.86458, coord_system), LocalToWorld(545.22775, 360.29175, coord_system), LocalToWorld(545.22775, 360.29175, coord_system));
+    rightLid.cubicTo(LocalToWorld(506.68953, 335.8706, coord_system), LocalToWorld(481.0252, 334.11181, coord_system), LocalToWorld(442.25233, 349.45223, coord_system));
     rightLid.closeSubpath();
     scene->addPath(rightLid, thinPen, hatBrush);
 
@@ -485,12 +457,14 @@ static void DrawFreddysEyes(QGraphicsScene *scene, const CoordSystem &coord_syst
     irisPen.setWidth(BORDER_WIDTH / 2);
     QBrush irisBrush(irisColor);
     
-    DrawCircle(scene, LocalToWorld(320.30774, 373.42139, coord_system), 24.388914, irisPen, irisBrush);
-    DrawCircle(scene, LocalToWorld(490.16953, 373.36664, coord_system), 24.388914, irisPen, irisBrush);
+    double r_iris = 24.388914;
+    DrawCircle(scene, LocalToWorld(320.30774, 373.42139, coord_system), LocalToWorld(320.30774 + r_iris, 373.42139, coord_system), irisPen, irisBrush);
+    DrawCircle(scene, LocalToWorld(490.16953, 373.36664, coord_system), LocalToWorld(490.16953 + r_iris, 373.36664, coord_system), irisPen, irisBrush);
 
     QBrush blackBrush(Qt::black);
-    DrawCircle(scene, LocalToWorld(320.19098, 372.70895, coord_system), 12.103345, thinPen, blackBrush);
-    DrawCircle(scene, LocalToWorld(490.35529, 372.88782, coord_system), 12.103345, thinPen, blackBrush);
+    double r_pupil = 12.103345;
+    DrawCircle(scene, LocalToWorld(320.19098, 372.70895, coord_system), LocalToWorld(320.19098 + r_pupil, 372.70895, coord_system), thinPen, blackBrush);
+    DrawCircle(scene, LocalToWorld(490.35529, 372.88782, coord_system), LocalToWorld(490.35529 + r_pupil, 372.88782, coord_system), thinPen, blackBrush);
 }
 
 static void DrawFreddysMouth(QGraphicsScene *scene, const CoordSystem &coord_system)
@@ -542,21 +516,53 @@ static void DrawFreddysMouth(QGraphicsScene *scene, const CoordSystem &coord_sys
     toothPen.setCapStyle(Qt::RoundCap);
     QBrush toothBrush(Qt::white);
 
-    QPainterPath tooth1;
+QPainterPath tooth1;
     tooth1.moveTo(LocalToWorld(457.05733, 614.38177, coord_system));
-    tooth1.cubicTo(LocalToWorld(457.05733, 614.38177, coord_system), LocalToWorld(457.68537, 611.08455, coord_system), LocalToWorld(457.37135, 590.04515, coord_system));
-    tooth1.cubicTo(LocalToWorld(457.37135, 590.04515, coord_system), LocalToWorld(459.09847, 584.23577, coord_system), LocalToWorld(452.97504, 582.03763, coord_system));
-    tooth1.cubicTo(LocalToWorld(452.97504, 582.03763, coord_system), LocalToWorld(421.88698, 578.89742, coord_system), LocalToWorld(419.37481, 584.54958, coord_system));
-    tooth1.cubicTo(LocalToWorld(419.37481, 584.54958, coord_system), LocalToWorld(418.90378, 583.29350, coord_system), LocalToWorld(418.90378, 613.91053, coord_system));
+    tooth1.cubicTo(
+        LocalToWorld(457.05733, 614.38177, coord_system), 
+        LocalToWorld(457.68537, 611.08455, coord_system), 
+        LocalToWorld(457.37135, 590.04515, coord_system)
+    );
+    tooth1.cubicTo(
+        LocalToWorld(457.37135, 590.04515, coord_system), 
+        LocalToWorld(459.09847, 584.23577, coord_system), 
+        LocalToWorld(452.97506, 582.03763, coord_system)
+    );
+    tooth1.cubicTo(
+        LocalToWorld(452.97506, 582.03763, coord_system), 
+        LocalToWorld(421.88700, 578.89742, coord_system), 
+        LocalToWorld(419.37483, 584.54979, coord_system)
+    );
+    tooth1.cubicTo(
+        LocalToWorld(419.37483, 584.54979, coord_system), 
+        LocalToWorld(418.90380, 584.71342, coord_system), 
+        LocalToWorld(418.90380, 616.58653, coord_system)
+    );
     tooth1.closeSubpath();
     scene->addPath(tooth1, toothPen, toothBrush);
 
     QPainterPath tooth2;
     tooth2.moveTo(LocalToWorld(352.77447, 614.38956, coord_system));
-    tooth2.cubicTo(LocalToWorld(352.77447, 614.38956, coord_system), LocalToWorld(352.14643, 611.09234, coord_system), LocalToWorld(352.46045, 590.05294, coord_system));
-    tooth2.cubicTo(LocalToWorld(352.46045, 590.05294, coord_system), LocalToWorld(350.73333, 584.24356, coord_system), LocalToWorld(356.85676, 582.04542, coord_system));
-    tooth2.cubicTo(LocalToWorld(356.85676, 582.04542, coord_system), LocalToWorld(387.94482, 578.90521, coord_system), LocalToWorld(390.45699, 584.55737, coord_system));
-    tooth2.cubicTo(LocalToWorld(390.45699, 584.55737, coord_system), LocalToWorld(390.92802, 583.30129, coord_system), LocalToWorld(390.92802, 613.91832, coord_system));
+    tooth2.cubicTo(
+        LocalToWorld(352.77447, 614.38956, coord_system), 
+        LocalToWorld(352.14643, 611.09234, coord_system), 
+        LocalToWorld(352.46045, 590.05294, coord_system)
+    );
+    tooth2.cubicTo(
+        LocalToWorld(352.46045, 590.05294, coord_system), 
+        LocalToWorld(350.73333, 584.24356, coord_system), 
+        LocalToWorld(356.85674, 582.04542, coord_system)
+    );
+    tooth2.cubicTo(
+        LocalToWorld(356.85674, 582.04542, coord_system), 
+        LocalToWorld(387.94480, 578.90521, coord_system), 
+        LocalToWorld(390.45697, 584.55758, coord_system)
+    );
+    tooth2.cubicTo(
+        LocalToWorld(390.45697, 584.55758, coord_system), 
+        LocalToWorld(391.08575, 585.19456, coord_system), 
+        LocalToWorld(391.08575, 617.06756, coord_system)
+    );
     tooth2.closeSubpath();
     scene->addPath(tooth2, toothPen, toothBrush);
 
@@ -634,13 +640,15 @@ static void DrawFreddysMuzzle(QGraphicsScene *scene, const CoordSystem &coord_sy
     frecklePen.setWidth(BORDER_WIDTH / 2);
     QBrush freckleBrush(Qt::black);
 
-    DrawCircle(scene, LocalToWorld(274.55936, 464.06055, coord_system), 7.2639122, frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(247.92496, 487.98062, coord_system), 7.2639122, frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(244.88145, 460.46494, coord_system), 7.2639122, frecklePen, freckleBrush);
+    double r = 7.2639122;
 
-    DrawCircle(scene, LocalToWorld(564.33173, 461.26392, coord_system), 7.2639122, frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(561.45276, 489.99277, coord_system), 7.2639122, frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(533.75226, 466.34314, coord_system), 7.2639122, frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(274.55936, 464.06055, coord_system), LocalToWorld(274.55936 + r, 464.06055, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(247.92496, 487.98062, coord_system), LocalToWorld(247.92496 + r, 487.98062, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(244.88145, 460.46494, coord_system), LocalToWorld(244.88145 + r, 460.46494, coord_system), frecklePen, freckleBrush);
+
+    DrawCircle(scene, LocalToWorld(564.33173, 461.26392, coord_system), LocalToWorld(564.33173 + r, 461.26392, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(561.45276, 489.99277, coord_system), LocalToWorld(561.45276 + r, 489.99277, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(533.75226, 466.34314, coord_system), LocalToWorld(533.75226 + r, 466.34314, coord_system), frecklePen, freckleBrush);
 }
 
 static void DrawFreddysNose(QGraphicsScene *scene, const CoordSystem &coord_system)
