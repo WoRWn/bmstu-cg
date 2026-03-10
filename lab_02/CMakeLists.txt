@@ -8,8 +8,6 @@ set(CMAKE_AUTOUIC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/release)
-
 set(SOURCES
     src/gui/main_gui.cpp
     src/gui/mainwindow.cpp
@@ -26,13 +24,10 @@ set(FORMS
     src/gui/mainwindow.ui
 )
 
-add_executable(app_gui ${SOURCES} ${HEADERS} ${FORMS})
+add_executable(app-gui ${SOURCES} ${HEADERS} ${FORMS})
+target_include_directories(app-gui PRIVATE src/gui src/logic)
+target_link_libraries(app-gui PRIVATE Qt6::Widgets)
 
-target_include_directories(app_gui PRIVATE 
-    src/gui 
-    src/logic
-)
-
-set_target_properties(app_gui PROPERTIES OUTPUT_NAME "app_gui.exe")
-
-target_link_libraries(app_gui PRIVATE Qt6::Widgets)
+add_executable(unit-tests-coverage tests/unit_tests.cpp src/logic/geometry.cpp)
+target_include_directories(unit-tests-coverage PRIVATE src/logic)
+target_link_libraries(unit-tests-coverage PRIVATE Qt6::Widgets)
