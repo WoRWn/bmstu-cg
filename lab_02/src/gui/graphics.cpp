@@ -249,7 +249,7 @@ static void DrawFreddysLeftEar(QGraphicsScene *scene, const CoordSystem &coord_s
 
     QBrush brush(QColor(139, 69, 19));
 
-    DrawCircle(scene, LocalToWorld(133.62479, 237.94806, coord_system), LocalToWorld(217,089084, 237.94806, coord_system), pen, brush);
+    DrawCircle(scene, LocalToWorld(133.62479, 237.94806, coord_system), LocalToWorld(217.089084, 237.94806, coord_system), pen, brush);
 
     QPen innerPen(Qt::black);
     innerPen.setWidth(BORDER_WIDTH / 2);
@@ -301,7 +301,7 @@ static void DrawFreddysRightEar(QGraphicsScene *scene, const CoordSystem &coord_
 
     QBrush brush(QColor(139, 69, 19));
 
-    DrawCircle(scene, LocalToWorld(676.37521, 237.94806, coord_system), LocalToWorld(759,839504, 237.94806, coord_system), pen, brush);
+    DrawCircle(scene, LocalToWorld(676.37521, 237.94806, coord_system), LocalToWorld(759.839504, 237.94806, coord_system), pen, brush);
 
     QPen innerPen(Qt::black);
     innerPen.setWidth(BORDER_WIDTH / 2);
@@ -423,8 +423,8 @@ static void DrawFreddysEyes(QGraphicsScene *scene, const CoordSystem &coord_syst
 
     QBrush whiteBrush(Qt::white);
     
-    DrawCircle(scene, LocalToWorld(318.13986, 370.16949, coord_system), LocalToWorld(369,627569, 370.16949, coord_system), thinPen, whiteBrush);
-    DrawCircle(scene, LocalToWorld(490.7099, 369.79382, coord_system), LocalToWorld(542,197609, 369.79382, coord_system), thinPen, whiteBrush);
+    DrawCircle(scene, LocalToWorld(318.13986, 370.16949, coord_system), LocalToWorld(369.627569, 370.16949, coord_system), thinPen, whiteBrush);
+    DrawCircle(scene, LocalToWorld(490.7099, 369.79382, coord_system), LocalToWorld(542.197609, 369.79382, coord_system), thinPen, whiteBrush);
 
     QBrush hatBrush(QColor("#2b1d0e"));
     
@@ -449,12 +449,12 @@ static void DrawFreddysEyes(QGraphicsScene *scene, const CoordSystem &coord_syst
     irisPen.setWidth(BORDER_WIDTH / 2);
     QBrush irisBrush(irisColor);
     
-    DrawCircle(scene, LocalToWorld(320.30774, 373.42139, coord_system), LocalToWorld(344,696654, 373.42139, coord_system), irisPen, irisBrush);
-    DrawCircle(scene, LocalToWorld(490.16953, 373.36664, coord_system), LocalToWorld(514,558444, 373.36664, coord_system), irisPen, irisBrush);
+    DrawCircle(scene, LocalToWorld(320.30774, 373.42139, coord_system), LocalToWorld(344.696654, 373.42139, coord_system), irisPen, irisBrush);
+    DrawCircle(scene, LocalToWorld(490.16953, 373.36664, coord_system), LocalToWorld(514.558444, 373.36664, coord_system), irisPen, irisBrush);
 
     QBrush blackBrush(Qt::black);
-    DrawCircle(scene, LocalToWorld(320.19098, 372.70895, coord_system), LocalToWorld(332,294325, 372.70895, coord_system), thinPen, blackBrush);
-    DrawCircle(scene, LocalToWorld(490.35529, 372.88782, coord_system), LocalToWorld(502,458635, 372.88782, coord_system), thinPen, blackBrush);
+    DrawCircle(scene, LocalToWorld(320.19098, 372.70895, coord_system), LocalToWorld(332.294325, 372.70895, coord_system), thinPen, blackBrush);
+    DrawCircle(scene, LocalToWorld(490.35529, 372.88782, coord_system), LocalToWorld(502.458635, 372.88782, coord_system), thinPen, blackBrush);
 }
 
 static void DrawFreddysMouth(QGraphicsScene *scene, const CoordSystem &coord_system)
@@ -623,20 +623,20 @@ static void DrawFreddysMuzzle(QGraphicsScene *scene, const CoordSystem &coord_sy
     
     QPainterPath dividerPath;
     dividerPath.moveTo(LocalToWorld(403.2924, 564.8418, coord_system));
-    dividerPath.lineTo(LocalToWorld(405,03574, 415,49577, coord_system));
+    dividerPath.lineTo(LocalToWorld(405.03574, 415.49577, coord_system));
     scene->addPath(dividerPath, dividerPen);
 
     QPen frecklePen(Qt::black);
     frecklePen.setWidth(BORDER_WIDTH / 2);
     QBrush freckleBrush(Qt::black);
 
-    DrawCircle(scene, LocalToWorld(274.55936, 464.06055, coord_system), LocalToWorld(281,8232722, 464.06055, coord_system), frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(247.92496, 487.98062, coord_system), LocalToWorld(255,1888722, 487.98062, coord_system), frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(244.88145, 460.46494, coord_system), LocalToWorld(252,1453622, 460.46494, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(274.55936, 464.06055, coord_system), LocalToWorld(281.8232722, 464.06055, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(247.92496, 487.98062, coord_system), LocalToWorld(255.1888722, 487.98062, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(244.88145, 460.46494, coord_system), LocalToWorld(252.1453622, 460.46494, coord_system), frecklePen, freckleBrush);
 
-    DrawCircle(scene, LocalToWorld(564.33173, 461.26392, coord_system), LocalToWorld(571,5956422, 461.26392, coord_system), frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(561.45276, 489.99277, coord_system), LocalToWorld(568,7166722, 489.99277, coord_system), frecklePen, freckleBrush);
-    DrawCircle(scene, LocalToWorld(533.75226, 466.34314, coord_system), LocalToWorld(541,0161722, 466.34314, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(564.33173, 461.26392, coord_system), LocalToWorld(571.5956422, 461.26392, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(561.45276, 489.99277, coord_system), LocalToWorld(568.7166722, 489.99277, coord_system), frecklePen, freckleBrush);
+    DrawCircle(scene, LocalToWorld(533.75226, 466.34314, coord_system), LocalToWorld(541.0161722, 466.34314, coord_system), frecklePen, freckleBrush);
 }
 
 static void DrawFreddysNose(QGraphicsScene *scene, const CoordSystem &coord_system)
