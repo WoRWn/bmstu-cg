@@ -1,6 +1,10 @@
-out/stud-unit-test-report.json:
-	echo neOK
-	exit 1
+BUILD_DIR = release
+PYTHON = python3
+
+out/stud-unit-test-report.json: release/app-cli-linux-x64-coverage tests/test_app.py tests/data_in.json | out
+	@find . -maxdepth 1 -name "*.gcov" -delete
+	release/app-cli-linux-x64-coverage tests/data_in.json | $(PYTHON) tests/test_app.py > $@
+	@find . -maxdepth 1 -name "*.gcov" -exec mv {} build/linux-release/ \; 2>/dev/null || true
 
 release/main-cli.py:
 	echo neOK
@@ -10,38 +14,37 @@ release/main-gui.py:
 	echo neOK
 	exit 1
 
-release/app-cli-linux-x64: build-cli-linux
-	cp build/linux-release/release/app-cli-linux-x64 $@
-
-release/app-gui-linux-x64: build-gui-linux
-	cp build/linux-release/release/app-gui-linux-x64 $@
-
-release/app-cli-win-x64: build-cli-windows
-	cp build/windows-release/release/app-cli.exe $@
-
-release/app-gui-win-x64: build-gui-windows
-	cp build/windows-release/release/app-gui.exe $@
-
-.PHONY: build-cli-linux build-gui-linux build-cli-windows build-gui-windows
-.PHONY: clean
-
-build-cli-linux:
+release/app-cli-linux-x64:
 	mkdir -p build/linux-release
 	cd build/linux-release && cmake -DCMAKE_BUILD_TYPE=Release ../.. && cmake --build . --target app-cli
+	mkdir -p release
 
-build-gui-linux:
+release/app-gui-linux-x64:
 	mkdir -p build/linux-release
 	cd build/linux-release && cmake -DCMAKE_BUILD_TYPE=Release ../.. && cmake --build . --target app-gui
+	mkdir -p release
 
-build-cli-windows:
-	mkdir -p build/windows-release
-	cd build/windows-release && cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Windows -G "MinGW Makefiles" ../.. && cmake --build . --target app-cli
+release/app-cli-win-x64.exe:
+	mkdir -p build/win-release
+	cd build/win-release && cmake -DCMAKE_TOOLCHAIN_FILE=../../mingw-toolchain.cmake -DCMAKE_BUILD_TYPE=Release ../.. && cmake --build . --target app-cli
+	mkdir -p release
 
-build-gui-windows:
-	mkdir -p build/windows-release
-	cd build/windows-release && cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Windows -G "MinGW Makefiles" ../.. && cmake --build . --target app-gui
+release/app-gui-win-x64.exe:
+	mkdir -p build/win-release
+	cd build/win-release && cmake -DCMAKE_TOOLCHAIN_FILE=../../mingw-toolchain.cmake -DCMAKE_BUILD_TYPE=Release ../.. && cmake --build . --target app-gui
+	mkdir -p release
+
+release/app-cli-linux-x64-coverage:
+	mkdir -p build/linux-release
+	cd build/linux-release && cmake -DCMAKE_BUILD_TYPE=Release ../.. && cmake --build . --target app-cli-linux-x64-coverage
+	mkdir -p release
+
+out:
+	mkdir -p out
 
 clean:
 	rm -rf build release out
+	find . -maxdepth 1 -name "*.gcov" -delete
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
-	find . -type f -name "*.gcov" -delete 2>/dev/null || true
+
+.PHONY: clean

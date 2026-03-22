@@ -23,7 +23,7 @@ void output_points_json(const points_vect_t &res_points_data, ind_map_t &points_
         indexes.push_back(points_indexes[{point.x(), point.y()}]);
 
     size_t size = indexes.size();
-    std::cout << "{\n\"result\": [";
+    std::cout << "{\n    \"result\": [";
     for (size_t i = 0; i < size; i++)
     {
         std::cout << indexes[i];
@@ -31,5 +31,5 @@ void output_points_json(const points_vect_t &res_points_data, ind_map_t &points_
             std::cout << ", ";
     }
     std::cout << "],\n";
-    std::cout << "\"eltime\": " << time.count() << ",\n}\n";
+    std::cout << "    \"eltime\": " << time.count() << "\n}\n";
 }
