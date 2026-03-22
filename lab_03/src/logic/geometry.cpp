@@ -34,7 +34,7 @@ DrawLineData DrawLineDigitalDifferentialAnalyzer(QPainter &painter, const QPoint
 
     int pixels_cnt = 0;
 
-    for (size_t i = 1; i <= L; ++i)
+    for (size_t i = 0; i <= L; ++i)
     {
         int r_x = std::round(x);
         int r_y = std::round(y);
@@ -72,7 +72,7 @@ DrawLineData DrawLineBresenhamInt(QPainter &painter, const QPoint &p_a, const QP
     int pixels_cnt = 0;
     int steps_cnt = 0;
 
-    for (size_t i = 1; i <= dx; ++i)
+    for (size_t i = 0; i <= dx; ++i)
     {
         DrawPixel(painter, x, y);
         pixels_cnt++;
@@ -121,7 +121,7 @@ DrawLineData DrawLineBresenhamFloat(QPainter &painter, const QPoint &p_a, const 
     double e = m - 0.5;
     int pixels_cnt = 0;
     int steps_cnt = 0;
-    for (size_t i = 1; i <= dx; ++i)
+    for (size_t i = 0; i <= dx; ++i)
     {
         DrawPixel(painter, x, y);
         pixels_cnt++;

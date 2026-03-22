@@ -15,6 +15,7 @@ set(SRC_DIR ${CMAKE_SOURCE_DIR}/src)
 set(CLI_DIR ${SRC_DIR}/cli)
 set(GUI_DIR ${SRC_DIR}/gui)
 set(LOGIC_DIR ${SRC_DIR}/logic)
+set(TEST_DIR ${CMAKE_SOURCE_DIR}/tests)
 
 set(LOGIC_SOURCES
     ${LOGIC_DIR}/geometry.cpp
@@ -62,5 +63,19 @@ target_link_libraries(app-gui
     Qt6::Gui
 )
 
-set_target_properties(app-cli PROPERTIES SUFFIX "-linux-x64")
-set_target_properties(app-gui PROPERTIES SUFFIX "-linux-x64")
+add_executable(unit-tests-coverage
+    ${TEST_DIR}/unit_tests.cpp
+    ${LOGIC_SOURCES}
+)
+
+target_include_directories(unit-tests-coverage PRIVATE
+    ${TEST_DIR}
+    ${LOGIC_DIR}
+)
+
+target_link_libraries(unit-tests-coverage
+    Qt6::Core
+    Qt6::Gui
+)
+
+set_target_properties(app-cli app-gui PROPERTIES SUFFIX "-linux-x64")
