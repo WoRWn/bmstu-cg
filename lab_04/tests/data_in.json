@@ -1,0 +1,10 @@
+{
+    "algo": "PARAM",
+    "points": 1000,
+    "canvas": [700, 800],
+    "center": [350, 400],
+    "ab": [200, 120],
+    "color": [255, 0, 0],
+    "count": 1000,
+    "outfile": "ellipse.png"
+}

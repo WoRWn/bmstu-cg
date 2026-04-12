@@ -1,0 +1,8 @@
+{
+  "algo": "WU",
+  "canvas": [400, 400],
+  "line": [[50, 50], [350, 300]],
+  "color": [0, 0, 0],
+  "count": 1000,
+  "outfile": "line_wu.png"
+}
