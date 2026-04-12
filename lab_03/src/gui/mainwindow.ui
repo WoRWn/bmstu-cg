@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1129</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout">
+    <item>
+     <layout class="QVBoxLayout">
+      <item>
+       <widget class="QGroupBox" name="pointsGroup">
+        <property name="title">
+         <string>Точки прямой</string>
+        </property>
+        <layout class="QGridLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_x1">
+           <property name="text">
+            <string>x1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="x1Edit"/>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="label_y1">
+           <property name="text">
+            <string>y1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QLineEdit" name="y1Edit"/>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_x2">
+           <property name="text">
+            <string>x2</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="x2Edit"/>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="label_y2">
+           <property name="text">
+            <string>y2</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QLineEdit" name="y2Edit"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="algoGroup">
+        <property name="title">
+         <string>Алгоритмы отрисовки</string>
+        </property>
+        <layout class="QGridLayout">
+         <item row="0" column="0">
+          <widget class="QCheckBox" name="libCheck">
+           <property name="text">
+            <string>Библиотечный</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="libColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QCheckBox" name="ddaCheck">
+           <property name="text">
+            <string>Цифровой анализатор</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="ddaColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QCheckBox" name="brsFloatCheck">
+           <property name="text">
+            <string>Брезенхем действительный</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QPushButton" name="brsFloatColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QCheckBox" name="brsIntCheck">
+           <property name="text">
+            <string>Брезенхем целочисленный</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QPushButton" name="brsIntColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QCheckBox" name="brsAACheck">
+           <property name="text">
+            <string>Брезенхем с устранением ступенчатости</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QPushButton" name="brsAAColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QCheckBox" name="wuCheck">
+           <property name="text">
+            <string>Ву</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QPushButton" name="wuColorBtn">
+           <property name="text">
+            <string>Выбрать цвет</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="drawButton">
+        <property name="text">
+         <string>Нарисовать все прямые</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_count">
+        <property name="text">
+         <string>Количество замеров</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="countEdit">
+        <property name="text">
+         <string>1000</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="resultTable">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>220</height>
+         </size>
+        </property>
+        <property name="columnCount">
+         <number>4</number>
+        </property>
+        <attribute name="horizontalHeaderDefaultSectionSize">
+         <number>137</number>
+        </attribute>
+        <column>
+         <property name="text">
+          <string>Алгоритм</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Кол-во ступеней</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Кол-во пикселей</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Замер времени</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="measureGroup">
+        <property name="title">
+         <string>Диск</string>
+        </property>
+        <layout class="QGridLayout">
+         <item row="2" column="0" colspan="2">
+          <widget class="QPushButton" name="drawDiskButton">
+           <property name="text">
+            <string>Нарисовать диск</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="diskPointsEdit"/>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_mm">
+           <property name="text">
+            <string>Количество точек</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="logBox">
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGraphicsView" name="graphicsView"/>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
