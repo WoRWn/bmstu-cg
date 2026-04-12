@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>720</height>
+   </rect>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout">
+
+    <item>
+     <layout class="QVBoxLayout">
+
+      <item>
+       <widget class="QGroupBox" name="inputGroup">
+        <property name="title">
+         <string>Ввод многоугольников</string>
+        </property>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>ЛКМ — добавить точку</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>ПКМ — завершить контур</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QRadioButton" name="boundaryRadio">
+           <property name="text">
+            <string>Контур</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QRadioButton" name="holeRadio">
+           <property name="text">
+            <string>Отверстие</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QPushButton" name="clearButton">
+           <property name="text">
+            <string>Очистить сцену</string>
+           </property>
+          </widget>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="settingsGroup">
+        <property name="title">
+         <string>Параметры заливки</string>
+        </property>
+        <layout class="QGridLayout">
+
+         <item row="0" column="0">
+          <widget class="QLabel">
+           <property name="text">
+            <string>Цвет заливки</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="0" column="1">
+          <widget class="QPushButton" name="colorButton">
+           <property name="text">
+            <string>Выбрать</string>
+           </property>
+          </widget>
+         </item>
+
+         <item row="1" column="0" colspan="2">
+          <widget class="QCheckBox" name="delayCheck">
+           <property name="text">
+            <string>Режим с задержкой</string>
+           </property>
+          </widget>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QPushButton" name="fillButton">
+        <property name="text">
+         <string>Выполнить заливку</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout">
+
+        <item>
+         <widget class="QLabel">
+          <property name="text">
+           <string>Время (сек):</string>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="timeLabel">
+          <property name="text">
+           <string>0.0</string>
+          </property>
+         </widget>
+        </item>
+
+       </layout>
+      </item>
+
+      <item>
+       <widget class="QTextBrowser" name="logBox"/>
+      </item>
+
+     </layout>
+    </item>
+
+    <item>
+     <widget class="QGraphicsView" name="graphicsView"/>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
