@@ -41,6 +41,7 @@ void SeedFillScanline(
         if (isBoundary(image, x, y, boundaryColor) || isFilled(image, x, y, fillColor))
             continue;
 
+        image.setPixelColor(x, y, fillColor);
         int x_start = x;
         x++;
 
