@@ -13,6 +13,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
 set(SRC_DIR ${CMAKE_SOURCE_DIR}/src)
 set(GUI_DIR ${SRC_DIR}/gui)
 set(LOGIC_DIR ${SRC_DIR}/logic)
+set(TEST_DIR ${CMAKE_SOURCE_DIR}/tests)
 
 set(LOGIC_SOURCES
     ${LOGIC_DIR}/geometry.cpp
@@ -35,6 +36,22 @@ target_include_directories(app-gui PRIVATE
 )
 
 target_link_libraries(app-gui
+    Qt6::Core
+    Qt6::Widgets
+    Qt6::Gui
+)
+
+add_executable(unit-tests-coverage
+    ${TEST_DIR}/unit_tests.cpp
+    ${LOGIC_SOURCES}
+)
+
+target_include_directories(unit-tests-coverage PRIVATE
+    ${TEST_DIR}
+    ${LOGIC_DIR}
+)
+
+target_link_libraries(unit-tests-coverage
     Qt6::Core
     Qt6::Widgets
     Qt6::Gui
