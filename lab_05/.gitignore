@@ -1,0 +1,9 @@
+*.exe
+*.o
+out
+build
+.vscode
+*.pro*
+release
+.cache
+compile_commands.json
