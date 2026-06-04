@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Отсечение отрезков многоугольником</string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout">
+
+    <item>
+     <layout class="QVBoxLayout">
+
+      <item>
+       <widget class="QGroupBox" name="inputGroup">
+        <property name="title">
+         <string>Ввод данных</string>
+        </property>
+        <layout class="QVBoxLayout">
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>ЛКМ - добавить точку</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>ПКМ - завершить</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>Shift+ПКМ - горизонтальная/вертикальная</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>Ctrl+ПКМ - параллельно стороне отсекателя</string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QCheckBox" name="polygonMode">
+           <property name="text">
+            <string>Режим: задать многоугольник</string>
+           </property>
+          </widget>
+         </item>
+
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QPushButton" name="clipButton">
+        <property name="text">
+         <string>Выполнить отсечение</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QPushButton" name="clearButton">
+        <property name="text">
+         <string>Очистить сцену</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout">
+
+        <item>
+         <widget class="QLabel">
+          <property name="text">
+           <string>Время (сек):</string>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="timeLabel">
+          <property name="text">
+           <string>—</string>
+          </property>
+         </widget>
+        </item>
+
+       </layout>
+      </item>
+
+      <item>
+       <widget class="QTextBrowser" name="logBox"/>
+      </item>
+
+     </layout>
+    </item>
+
+    <item>
+     <widget class="QGraphicsView" name="graphicsView"/>
+    </item>
+
+   </layout>
+  </widget>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
